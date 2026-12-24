@@ -13,3 +13,11 @@ Continuación de la Práctica 1 (implantes en memoria y XML), ahora con persiste
 - Librerías en `lib/`: jgoodies-common 1.8.1, jgoodies-forms 1.8.0 y LGoodDatePicker 10.3.1.
 - Script `basedatos_java.sql` con las tablas `fabricantes`, `ciudadanos` e `implantes`
   (esta última relacionada con las otras dos mediante claves foráneas).
+- Conexión JDBC con MySQL (conector `mysql-connector-java-5.1.49.jar` en `lib/`).
+  Al arrancar `main.Principal` la aplicación se conecta al servidor e informa de si la conexión
+  ha funcionado o no.
+
+## Requisitos para ejecutar
+
+- MySQL encendido en `localhost:3306` con el usuario `root`.
+- La contraseña de `root` se indica, de momento, en el constructor de `gui.Modelo`.
