@@ -16,8 +16,12 @@ Continuación de la Práctica 1 (implantes en memoria y XML), ahora con persiste
 - Conexión JDBC con MySQL (conector `mysql-connector-java-5.1.49.jar` en `lib/`).
   Al arrancar `main.Principal` la aplicación se conecta al servidor e informa de si la conexión
   ha funcionado o no.
+- Ventana principal con pestañas. Pestaña **Fabricantes**: muestra los fabricantes guardados en
+  una tabla y permite dar de alta fabricantes nuevos (el tipo se elige con un JComboBox alimentado
+  por el enum `TiposFabricante`).
 
 ## Requisitos para ejecutar
 
 - MySQL encendido en `localhost:3306` con el usuario `root`.
 - La contraseña de `root` se indica, de momento, en el constructor de `gui.Modelo`.
+- La base de datos `neocity` debe existir: de momento se crea ejecutando `basedatos_java.sql` a mano.

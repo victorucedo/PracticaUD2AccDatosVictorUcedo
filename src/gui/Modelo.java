@@ -1,8 +1,7 @@
 package gui;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
+import java.sql.*;
+import java.time.LocalDate;
 
 public class Modelo {
     private String ip;
@@ -19,11 +18,49 @@ public class Modelo {
     boolean conectar() {
         try {
             conexion = DriverManager.getConnection("jdbc:mysql://" + ip + ":3306/?useSSL=false", user, password);
+            conexion.setCatalog("neocity");
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
             conexion = null;
             return false;
         }
+    }
+
+    void insertarFabricante(String nombre, String pais, LocalDate fechaFundacion, String tipo, String descripcion) {
+        String sentenciaSql = "INSERT INTO fabricantes(nombre, pais, fecha_fundacion, tipo, descripcion) " +
+                "VALUES (?,?,?,?,?)";
+        PreparedStatement sentencia = null;
+        try {
+            sentencia = conexion.prepareStatement(sentenciaSql);
+            sentencia.setString(1, nombre);
+            sentencia.setString(2, pais);
+            sentencia.setDate(3, Date.valueOf(fechaFundacion));
+            sentencia.setString(4, tipo);
+            sentencia.setString(5, descripcion);
+            sentencia.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            if (sentencia != null) {
+                try {
+                    sentencia.close();
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    ResultSet consultarFabricantes() throws SQLException {
+        String sentenciaSql = "SELECT id_fabricante as 'ID', " +
+                "nombre as 'Nombre', " +
+                "pais as 'País', " +
+                "fecha_fundacion as 'Fundación', " +
+                "tipo as 'Tipo', " +
+                "descripcion as 'Descripción' " +
+                "FROM fabricantes";
+        PreparedStatement sentencia = conexion.prepareStatement(sentenciaSql);
+        return sentencia.executeQuery();
     }
 }
