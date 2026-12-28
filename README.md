@@ -19,6 +19,9 @@ Continuación de la Práctica 1 (implantes en memoria y XML), ahora con persiste
 - Ventana principal con pestañas. Pestaña **Fabricantes**: muestra los fabricantes guardados en
   una tabla y permite dar de alta fabricantes nuevos (el tipo se elige con un JComboBox alimentado
   por el enum `TiposFabricante`).
+- CRUD completo de fabricantes: al seleccionar una fila de la tabla sus datos se cargan en los
+  campos y se pueden **modificar** o **eliminar**. Si no hay ninguna fila seleccionada, la aplicación
+  avisa en lugar de fallar.
 
 ## Requisitos para ejecutar
 

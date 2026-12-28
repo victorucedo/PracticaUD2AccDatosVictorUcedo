@@ -52,6 +52,53 @@ public class Modelo {
         }
     }
 
+    void modificarFabricante(String nombre, String pais, LocalDate fechaFundacion, String tipo,
+                             String descripcion, int idFabricante) {
+        String sentenciaSql = "UPDATE fabricantes SET nombre = ?, pais = ?, fecha_fundacion = ?, " +
+                "tipo = ?, descripcion = ? WHERE id_fabricante = ?";
+        PreparedStatement sentencia = null;
+        try {
+            sentencia = conexion.prepareStatement(sentenciaSql);
+            sentencia.setString(1, nombre);
+            sentencia.setString(2, pais);
+            sentencia.setDate(3, Date.valueOf(fechaFundacion));
+            sentencia.setString(4, tipo);
+            sentencia.setString(5, descripcion);
+            sentencia.setInt(6, idFabricante);
+            sentencia.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            if (sentencia != null) {
+                try {
+                    sentencia.close();
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    void borrarFabricante(int idFabricante) {
+        String sentenciaSql = "DELETE FROM fabricantes WHERE id_fabricante = ?";
+        PreparedStatement sentencia = null;
+        try {
+            sentencia = conexion.prepareStatement(sentenciaSql);
+            sentencia.setInt(1, idFabricante);
+            sentencia.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            if (sentencia != null) {
+                try {
+                    sentencia.close();
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
     ResultSet consultarFabricantes() throws SQLException {
         String sentenciaSql = "SELECT id_fabricante as 'ID', " +
                 "nombre as 'Nombre', " +

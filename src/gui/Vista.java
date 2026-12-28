@@ -19,6 +19,8 @@ public class Vista extends JFrame {
     JComboBox comboTipoFabricante;
     JTextField txtDescripcionFabricante;
     JButton btnFabricantesAnadir;
+    JButton btnFabricantesModificar;
+    JButton btnFabricantesEliminar;
     JTable fabricantesTabla;
 
     DefaultTableModel dtmFabricantes;
