@@ -25,6 +25,7 @@ public class Controlador implements ActionListener, ListSelectionListener {
         addListSelectionListeners(this);
         if (modelo.conectar()) {
             refrescarFabricantes();
+            refrescarCiudadanos();
         } else {
             Util.showErrorAlert("No se ha podido conectar con MySQL.\nComprueba que el servidor está encendido, " +
                     "que el usuario y la contraseña son correctos y que existe la base de datos neocity.");
@@ -35,11 +36,16 @@ public class Controlador implements ActionListener, ListSelectionListener {
         vista.btnFabricantesAnadir.addActionListener(listener);
         vista.btnFabricantesModificar.addActionListener(listener);
         vista.btnFabricantesEliminar.addActionListener(listener);
+        vista.btnCiudadanosAnadir.addActionListener(listener);
+        vista.btnCiudadanosModificar.addActionListener(listener);
+        vista.btnCiudadanosEliminar.addActionListener(listener);
     }
 
     private void addListSelectionListeners(ListSelectionListener listener) {
         vista.fabricantesTabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         vista.fabricantesTabla.getSelectionModel().addListSelectionListener(listener);
+        vista.ciudadanosTabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        vista.ciudadanosTabla.getSelectionModel().addListSelectionListener(listener);
     }
 
     @Override
@@ -72,7 +78,7 @@ public class Controlador implements ActionListener, ListSelectionListener {
                             vista.fechaFundacion.getDate(),
                             String.valueOf(vista.comboTipoFabricante.getSelectedItem()),
                             vista.txtDescripcionFabricante.getText(),
-                            idFabricanteSeleccionado());
+                            idSeleccionado(vista.fabricantesTabla));
                     borrarCamposFabricantes();
                     refrescarFabricantes();
                 }
@@ -81,9 +87,49 @@ public class Controlador implements ActionListener, ListSelectionListener {
                 if (vista.fabricantesTabla.getSelectedRow() == -1) {
                     Util.showErrorAlert("Selecciona en la tabla el fabricante que quieres eliminar");
                 } else {
-                    modelo.borrarFabricante(idFabricanteSeleccionado());
+                    modelo.borrarFabricante(idSeleccionado(vista.fabricantesTabla));
                     borrarCamposFabricantes();
                     refrescarFabricantes();
+                }
+                break;
+            case "anadirCiudadano":
+                if (comprobarCiudadanoVacio()) {
+                    Util.showErrorAlert("Rellena todos los campos (el email es opcional)");
+                } else {
+                    modelo.insertarCiudadano(
+                            vista.txtNombreCiudadano.getText(),
+                            vista.txtApellidosCiudadano.getText(),
+                            vista.fechaNacimiento.getDate(),
+                            vista.txtDniCiudadano.getText(),
+                            vista.txtEmailCiudadano.getText());
+                    borrarCamposCiudadanos();
+                    refrescarCiudadanos();
+                }
+                break;
+            case "modificarCiudadano":
+                if (vista.ciudadanosTabla.getSelectedRow() == -1) {
+                    Util.showErrorAlert("Selecciona en la tabla el ciudadano que quieres modificar");
+                } else if (comprobarCiudadanoVacio()) {
+                    Util.showErrorAlert("Rellena todos los campos (el email es opcional)");
+                } else {
+                    modelo.modificarCiudadano(
+                            vista.txtNombreCiudadano.getText(),
+                            vista.txtApellidosCiudadano.getText(),
+                            vista.fechaNacimiento.getDate(),
+                            vista.txtDniCiudadano.getText(),
+                            vista.txtEmailCiudadano.getText(),
+                            idSeleccionado(vista.ciudadanosTabla));
+                    borrarCamposCiudadanos();
+                    refrescarCiudadanos();
+                }
+                break;
+            case "eliminarCiudadano":
+                if (vista.ciudadanosTabla.getSelectedRow() == -1) {
+                    Util.showErrorAlert("Selecciona en la tabla el ciudadano que quieres eliminar");
+                } else {
+                    modelo.borrarCiudadano(idSeleccionado(vista.ciudadanosTabla));
+                    borrarCamposCiudadanos();
+                    refrescarCiudadanos();
                 }
                 break;
         }
@@ -92,25 +138,39 @@ public class Controlador implements ActionListener, ListSelectionListener {
     @Override
     public void valueChanged(ListSelectionEvent e) {
         if (!e.getValueIsAdjusting()) {
-            int fila = vista.fabricantesTabla.getSelectedRow();
-            if (fila != -1) {
-                vista.txtNombreFabricante.setText(String.valueOf(vista.fabricantesTabla.getValueAt(fila, 1)));
-                vista.txtPaisFabricante.setText(String.valueOf(vista.fabricantesTabla.getValueAt(fila, 2)));
-                vista.fechaFundacion.setDate(Date.valueOf(String.valueOf(vista.fabricantesTabla.getValueAt(fila, 3))).toLocalDate());
-                vista.comboTipoFabricante.setSelectedItem(String.valueOf(vista.fabricantesTabla.getValueAt(fila, 4)));
-                Object descripcion = vista.fabricantesTabla.getValueAt(fila, 5);
-                if (descripcion == null) {
-                    vista.txtDescripcionFabricante.setText("");
-                } else {
-                    vista.txtDescripcionFabricante.setText(String.valueOf(descripcion));
+            if (e.getSource() == vista.fabricantesTabla.getSelectionModel()) {
+                int fila = vista.fabricantesTabla.getSelectedRow();
+                if (fila != -1) {
+                    vista.txtNombreFabricante.setText(textoCelda(vista.fabricantesTabla, fila, 1));
+                    vista.txtPaisFabricante.setText(textoCelda(vista.fabricantesTabla, fila, 2));
+                    vista.fechaFundacion.setDate(Date.valueOf(textoCelda(vista.fabricantesTabla, fila, 3)).toLocalDate());
+                    vista.comboTipoFabricante.setSelectedItem(textoCelda(vista.fabricantesTabla, fila, 4));
+                    vista.txtDescripcionFabricante.setText(textoCelda(vista.fabricantesTabla, fila, 5));
+                }
+            } else if (e.getSource() == vista.ciudadanosTabla.getSelectionModel()) {
+                int fila = vista.ciudadanosTabla.getSelectedRow();
+                if (fila != -1) {
+                    vista.txtNombreCiudadano.setText(textoCelda(vista.ciudadanosTabla, fila, 1));
+                    vista.txtApellidosCiudadano.setText(textoCelda(vista.ciudadanosTabla, fila, 2));
+                    vista.fechaNacimiento.setDate(Date.valueOf(textoCelda(vista.ciudadanosTabla, fila, 3)).toLocalDate());
+                    vista.txtDniCiudadano.setText(textoCelda(vista.ciudadanosTabla, fila, 4));
+                    vista.txtEmailCiudadano.setText(textoCelda(vista.ciudadanosTabla, fila, 5));
                 }
             }
         }
     }
 
-    private int idFabricanteSeleccionado() {
-        int fila = vista.fabricantesTabla.getSelectedRow();
-        return Integer.parseInt(String.valueOf(vista.fabricantesTabla.getValueAt(fila, 0)));
+    private String textoCelda(JTable tabla, int fila, int columna) {
+        Object valor = tabla.getValueAt(fila, columna);
+        if (valor == null) {
+            return "";
+        }
+        return String.valueOf(valor);
+    }
+
+    private int idSeleccionado(JTable tabla) {
+        int fila = tabla.getSelectedRow();
+        return Integer.parseInt(textoCelda(tabla, fila, 0));
     }
 
     private boolean comprobarFabricanteVacio() {
@@ -118,6 +178,13 @@ public class Controlador implements ActionListener, ListSelectionListener {
                 vista.txtPaisFabricante.getText().isEmpty() ||
                 vista.fechaFundacion.getText().isEmpty() ||
                 vista.comboTipoFabricante.getSelectedIndex() == -1;
+    }
+
+    private boolean comprobarCiudadanoVacio() {
+        return vista.txtNombreCiudadano.getText().isEmpty() ||
+                vista.txtApellidosCiudadano.getText().isEmpty() ||
+                vista.fechaNacimiento.getText().isEmpty() ||
+                vista.txtDniCiudadano.getText().isEmpty();
     }
 
     private void borrarCamposFabricantes() {
@@ -128,9 +195,25 @@ public class Controlador implements ActionListener, ListSelectionListener {
         vista.txtDescripcionFabricante.setText("");
     }
 
+    private void borrarCamposCiudadanos() {
+        vista.txtNombreCiudadano.setText("");
+        vista.txtApellidosCiudadano.setText("");
+        vista.fechaNacimiento.setText("");
+        vista.txtDniCiudadano.setText("");
+        vista.txtEmailCiudadano.setText("");
+    }
+
     private void refrescarFabricantes() {
         try {
             construirTableModel(modelo.consultarFabricantes(), vista.dtmFabricantes);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void refrescarCiudadanos() {
+        try {
+            construirTableModel(modelo.consultarCiudadanos(), vista.dtmCiudadanos);
         } catch (SQLException e) {
             e.printStackTrace();
         }

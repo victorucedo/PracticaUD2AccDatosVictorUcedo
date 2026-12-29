@@ -110,4 +110,88 @@ public class Modelo {
         PreparedStatement sentencia = conexion.prepareStatement(sentenciaSql);
         return sentencia.executeQuery();
     }
+
+    void insertarCiudadano(String nombre, String apellidos, LocalDate fechaNacimiento, String dni, String email) {
+        String sentenciaSql = "INSERT INTO ciudadanos(nombre, apellidos, fecha_nacimiento, dni, email) " +
+                "VALUES (?,?,?,?,?)";
+        PreparedStatement sentencia = null;
+        try {
+            sentencia = conexion.prepareStatement(sentenciaSql);
+            sentencia.setString(1, nombre);
+            sentencia.setString(2, apellidos);
+            sentencia.setDate(3, Date.valueOf(fechaNacimiento));
+            sentencia.setString(4, dni);
+            sentencia.setString(5, email);
+            sentencia.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            if (sentencia != null) {
+                try {
+                    sentencia.close();
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    void modificarCiudadano(String nombre, String apellidos, LocalDate fechaNacimiento, String dni,
+                            String email, int idCiudadano) {
+        String sentenciaSql = "UPDATE ciudadanos SET nombre = ?, apellidos = ?, fecha_nacimiento = ?, " +
+                "dni = ?, email = ? WHERE id_ciudadano = ?";
+        PreparedStatement sentencia = null;
+        try {
+            sentencia = conexion.prepareStatement(sentenciaSql);
+            sentencia.setString(1, nombre);
+            sentencia.setString(2, apellidos);
+            sentencia.setDate(3, Date.valueOf(fechaNacimiento));
+            sentencia.setString(4, dni);
+            sentencia.setString(5, email);
+            sentencia.setInt(6, idCiudadano);
+            sentencia.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            if (sentencia != null) {
+                try {
+                    sentencia.close();
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    void borrarCiudadano(int idCiudadano) {
+        String sentenciaSql = "DELETE FROM ciudadanos WHERE id_ciudadano = ?";
+        PreparedStatement sentencia = null;
+        try {
+            sentencia = conexion.prepareStatement(sentenciaSql);
+            sentencia.setInt(1, idCiudadano);
+            sentencia.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            if (sentencia != null) {
+                try {
+                    sentencia.close();
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    ResultSet consultarCiudadanos() throws SQLException {
+        String sentenciaSql = "SELECT id_ciudadano as 'ID', " +
+                "nombre as 'Nombre', " +
+                "apellidos as 'Apellidos', " +
+                "fecha_nacimiento as 'Nacimiento', " +
+                "dni as 'DNI', " +
+                "email as 'Email' " +
+                "FROM ciudadanos";
+        PreparedStatement sentencia = conexion.prepareStatement(sentenciaSql);
+        return sentencia.executeQuery();
+    }
 }

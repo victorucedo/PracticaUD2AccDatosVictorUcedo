@@ -22,6 +22,8 @@ Continuación de la Práctica 1 (implantes en memoria y XML), ahora con persiste
 - CRUD completo de fabricantes: al seleccionar una fila de la tabla sus datos se cargan en los
   campos y se pueden **modificar** o **eliminar**. Si no hay ninguna fila seleccionada, la aplicación
   avisa en lugar de fallar.
+- Pestaña **Ciudadanos**: tabla con los ciudadanos registrados y alta, modificación y eliminación
+  (nombre, apellidos, fecha de nacimiento, DNI y email opcional).
 
 ## Requisitos para ejecutar
 

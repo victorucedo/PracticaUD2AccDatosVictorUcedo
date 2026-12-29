@@ -23,7 +23,19 @@ public class Vista extends JFrame {
     JButton btnFabricantesEliminar;
     JTable fabricantesTabla;
 
+    JPanel JPanelCiudadano;
+    JTextField txtNombreCiudadano;
+    JTextField txtApellidosCiudadano;
+    DatePicker fechaNacimiento;
+    JTextField txtDniCiudadano;
+    JTextField txtEmailCiudadano;
+    JButton btnCiudadanosAnadir;
+    JButton btnCiudadanosModificar;
+    JButton btnCiudadanosEliminar;
+    JTable ciudadanosTabla;
+
     DefaultTableModel dtmFabricantes;
+    DefaultTableModel dtmCiudadanos;
 
     public Vista() {
         super(TITULO_FRAME);
@@ -51,5 +63,7 @@ public class Vista extends JFrame {
     private void setTableModels() {
         dtmFabricantes = new DefaultTableModel();
         fabricantesTabla.setModel(dtmFabricantes);
+        dtmCiudadanos = new DefaultTableModel();
+        ciudadanosTabla.setModel(dtmCiudadanos);
     }
 }
