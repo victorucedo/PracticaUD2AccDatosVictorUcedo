@@ -24,6 +24,10 @@ Continuación de la Práctica 1 (implantes en memoria y XML), ahora con persiste
   avisa en lugar de fallar.
 - Pestaña **Ciudadanos**: tabla con los ciudadanos registrados y alta, modificación y eliminación
   (nombre, apellidos, fecha de nacimiento, DNI y email opcional).
+- Pestaña **Implantes**: alta, modificación y eliminación de implantes. El fabricante y el ciudadano
+  propietario se eligen con JComboBox que se cargan desde sus tablas, y el tipo (Neural, Corporal u
+  Ocular) con el enum `TiposImplante`. La tabla muestra el nombre del fabricante y del ciudadano
+  gracias a un `inner join`, y se actualiza cuando se modifica un fabricante o un ciudadano.
 
 ## Requisitos para ejecutar
 

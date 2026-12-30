@@ -1,6 +1,7 @@
 package gui;
 
 import base.enums.TiposFabricante;
+import base.enums.TiposImplante;
 import com.github.lgooddatepicker.components.DatePicker;
 
 import javax.swing.*;
@@ -34,8 +35,23 @@ public class Vista extends JFrame {
     JButton btnCiudadanosEliminar;
     JTable ciudadanosTabla;
 
+    JPanel JPanelImplante;
+    JTextField txtCodigoImplante;
+    JComboBox comboFabricante;
+    JComboBox comboCiudadano;
+    JTextField txtPrecioImplante;
+    DatePicker fechaFabricacion;
+    JComboBox comboTipoImplante;
+    JTextField txtNivelImplante;
+    JTextField txtDescripcionImplante;
+    JButton btnImplantesAnadir;
+    JButton btnImplantesModificar;
+    JButton btnImplantesEliminar;
+    JTable implantesTabla;
+
     DefaultTableModel dtmFabricantes;
     DefaultTableModel dtmCiudadanos;
+    DefaultTableModel dtmImplantes;
 
     public Vista() {
         super(TITULO_FRAME);
@@ -58,6 +74,10 @@ public class Vista extends JFrame {
             comboTipoFabricante.addItem(constante.getValor());
         }
         comboTipoFabricante.setSelectedIndex(-1);
+        for (TiposImplante constante : TiposImplante.values()) {
+            comboTipoImplante.addItem(constante.getValor());
+        }
+        comboTipoImplante.setSelectedIndex(-1);
     }
 
     private void setTableModels() {
@@ -65,5 +85,7 @@ public class Vista extends JFrame {
         fabricantesTabla.setModel(dtmFabricantes);
         dtmCiudadanos = new DefaultTableModel();
         ciudadanosTabla.setModel(dtmCiudadanos);
+        dtmImplantes = new DefaultTableModel();
+        implantesTabla.setModel(dtmImplantes);
     }
 }
